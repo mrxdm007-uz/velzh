@@ -13,7 +13,8 @@ header{max-width:1180px;margin:auto;padding:24px 22px;display:flex;align-items:c
 main{max-width:1180px;margin:10px auto 60px;padding:0 22px}.hero{padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(130deg,#172440dd,#101a2bdd);display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:10px 0 14px;letter-spacing:-1.7px}.hero p{color:var(--muted);max-width:650px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0c1525;border:1px solid var(--line);border-radius:16px;padding:17px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;margin-top:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.panel h2{margin:0 0 14px;font-size:19px}.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pill{padding:5px 10px;border-radius:30px;background:#1d2b45;color:#c6d3ec;font-size:12px}.progress{height:7px;border-radius:20px;background:#26334b;overflow:hidden;margin:15px 0}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#788cff,#62ded4);transition:width .2s}.qtext{font-size:20px;font-weight:750;margin:24px 0 18px}.answers{display:grid;gap:10px}.answer{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:#0d1728;border:1px solid #2a3851;padding:14px;border-radius:13px;font-weight:500}.answer .letter{width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:#23314a;display:grid;place-items:center;font-size:12px}.answer.selected{border-color:var(--accent);background:#202b4a}.answer.correct{border-color:var(--good)}.answer.wrong{border-color:var(--bad)}.explain{margin-top:15px;padding:13px;border-radius:12px;background:#0c1525;color:#c6d3ec}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:18px}.nav button{padding:8px 0;font-size:12px}.nav button.current{border-color:var(--accent);background:#26335a}.nav button.done{background:#12352f;border-color:#226c5b}.sideblock{padding:14px 0;border-bottom:1px solid var(--line)}.sideblock:last-child{border:0}.timer{font-size:27px;font-weight:850;font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.textarea{width:100%;min-height:180px;background:#0b1423;border:1px solid var(--line);border-radius:13px;color:var(--text);padding:14px;resize:vertical}.feedback{white-space:pre-wrap;background:#0b1423;border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px}.hidden{display:none!important}.result{font-size:34px;font-weight:900}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#71819c;padding:25px;font-size:12px}
 @media(max-width:800px){.hero,.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:18px}main{padding:0 14px}.hero{padding:23px}.panel{padding:17px}.qtext{font-size:18px}}
-</style>
+
+.codebox{margin-top:18px}.codegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.codefield{width:100%;min-height:190px;background:#091321;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}.codeout{min-height:90px;white-space:pre-wrap;background:#091321;border:1px solid var(--line);border-radius:12px;padding:13px;color:#c9d7ef;font:13px/1.55 ui-monospace,Consolas,monospace}.codeout.good{border-color:var(--good);color:var(--good)}.codeout.bad{border-color:var(--bad);color:#fecdd3}.codecontrols{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.codecontrols select{background:#0b1423;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:100%}@media(max-width:800px){.codegrid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">V</div><div>VELZH<div class="tag">IOAI 2027 • PRACTICE LAB</div></div></div><div class="pill">UZBEKISTAN · BETA</div></header>
@@ -37,7 +38,19 @@ main{max-width:1180px;margin:10px auto 60px;padding:0 22px}.hero{padding:34px;bo
  <div class="sideblock"><button id="resetBtn">Urinishni qayta boshlash</button></div>
 </aside>
 </div>
-<section class="panel" style="margin-top:18px" id="writingPanel">
+
+<section class="panel codebox" id="codeLab">
+ <div class="row"><h2>Python Code Lab</h2><span class="pill">Brauzerda avtomatik tekshiruv</span></div>
+ <p class="muted">Python yechimingizni yozing va namunaviy testlarda tekshiring. Kod Pyodide orqali brauzer ichida ishlaydi; serverga yuborilmaydi.</p>
+ <div class="codecontrols"><label for="taskSelect" class="small">Masala:</label><select id="taskSelect"><option value="sum">1. Massiv yig‘indisi</option><option value="max">2. Eng katta element</option><option value="digits">3. Raqamlar yig‘indisi</option></select><button id="loadExample">Namuna kod</button></div>
+ <p id="taskDescription" class="muted">N ta butun son berilgan. Ularning yig‘indisini chiqaring. Birinchi qatorda N, keyingi qatorda N ta son.</p>
+ <div class="codegrid"><div><div class="small">Python kodingiz</div><textarea id="pythonCode" class="codefield" spellcheck="false">n = int(input())
+a = list(map(int, input().split()))
+print(sum(a))</textarea></div><div><div class="small">Kirish ma’lumoti (stdin)</div><textarea id="pythonInput" class="codefield" spellcheck="false">5
+1 2 3 4 5</textarea></div></div>
+ <div class="actions"><button class="primary" id="runCode">▶ Kodni tekshirish</button><span class="small" id="runtimeStatus">Python muhiti ishga tushganda tayyor bo‘ladi.</span></div>
+ <div class="small" style="margin:14px 0 7px">Natija</div><div id="codeOutput" class="codeout">Hozircha kod ishga tushirilmagan.</div>
+</section>\n<section class="panel" style="margin-top:18px" id="writingPanel">
  <div class="row"><h2>Yozma javob laboratoriyasi</h2><span class="pill">AI feedback ixtiyoriy</span></div>
  <p class="muted">Masala yechimingizni yoki algoritm izohingizni yozing. Avval o‘zingiz tekshiring; AI fikr-mulohazasi Netlify’da API kaliti sozlangan bo‘lsagina ishlaydi.</p>
  <textarea class="textarea" id="written" placeholder="Masala sharti, algoritm g‘oyasi, murakkablik tahlili va yechimingizni shu yerga yozing..."></textarea>
@@ -123,6 +136,43 @@ function reset(){clearInterval(timerId);timerId=null;answers=Array(questions.len
 $('startBtn').onclick=begin;$('resumeBtn').onclick=()=>{if(started&&!finished){if(!timerId)timerId=setInterval(tick,1000);render();}else begin();};$('prevBtn').onclick=()=>{current--;save();render()};$('nextBtn').onclick=()=>{current++;save();render()};$('finishBtn').onclick=()=>{if(confirm('Testni yakunlaysizmi?'))finish()};$('resetBtn').onclick=()=>{if(confirm('Joriy urinishni bekor qilib, yangidan boshlaysizmi?'))reset()};
 $('saveWriting').onclick=()=>{localStorage.setItem('velzh-writing',$('written').value);$('aiStatus').textContent='Matn ushbu brauzerda saqlandi.'};$('written').value=localStorage.getItem('velzh-writing')||'';
 $('aiBtn').onclick=async()=>{let text=$('written').value.trim();if(!text){$('aiStatus').textContent='Avval yozma javob kiriting.';return;}$('aiBtn').disabled=true;$('aiStatus').textContent='AI javobi olinmoqda...';$('aiResult').classList.add('hidden');try{let r=await fetch('/.netlify/functions/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});let d=await r.json();if(!r.ok)throw Error(d.error||'Xatolik yuz berdi');$('aiResult').textContent=d.feedback;$('aiResult').classList.remove('hidden');$('aiStatus').textContent='Tahlil tayyor.';}catch(e){$('aiStatus').textContent=e.message.includes('404')?'AI funksiya Netlify’da sozlanmagan yoki deploy qilinmagan.':'AI hozircha ishlamadi: '+e.message;}finally{$('aiBtn').disabled=false;}};
-load();$('bestStat').textContent=localStorage.getItem('velzh-best')?localStorage.getItem('velzh-best')+'/50':'—';$('timer').textContent=fmt(seconds);render();if(started&&!finished)timerId=setInterval(tick,1000);
+
+const codeTasks={
+ sum:{description:'N ta butun son berilgan. Ularning yig‘indisini chiqaring. Birinchi qatorda N, keyingi qatorda N ta son.',input:'5\\n1 2 3 4 5',code:'n = int(input())\\na = list(map(int, input().split()))\\nprint(sum(a))',tests:[['5\\n1 2 3 4 5','15'],['3\\n-2 7 1','6'],['1\\n100','100']]},
+ max:{description:'N ta butun son berilgan. Eng katta elementni chiqaring.',input:'5\\n-3 8 2 11 4',code:'n = int(input())\\na = list(map(int, input().split()))\\nprint(max(a))',tests:[['5\\n-3 8 2 11 4','11'],['3\\n-9 -2 -5','-2'],['1\\n42','42']]},
+ digits:{description:'Berilgan n (n ≥ 0) sonining raqamlari yig‘indisini chiqaring.',input:'2026',code:'n = input().strip()\\nprint(sum(map(int, n)))',tests:[['2026','10'],['999','27'],['0','0']]}
+};
+let pyWorker=null, pyReady=false, pyPending=null;
+function setCodeOutput(text,kind=''){const el=$('codeOutput');el.textContent=text;el.className='codeout'+(kind?' '+kind:'');}
+function chooseCodeTask(){const t=codeTasks[$('taskSelect').value];$('taskDescription').textContent=t.description;$('pythonInput').value=t.input;$('pythonCode').value=t.code;setCodeOutput('Masala tanlandi. Kodingizni yozib, tekshiring.');}
+$('taskSelect').onchange=chooseCodeTask;$('loadExample').onclick=chooseCodeTask;
+function startPythonWorker(){
+ if(pyWorker)return;
+ const workerSource=`importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
+ let pyodidePromise=loadPyodide();
+ onmessage=async(e)=>{try{const py=await pyodidePromise;const code=e.data.code;const input=e.data.input;
+ py.globals.set('user_code_js',code);py.globals.set('user_input_js',input);
+ const wrapper="import sys, io, contextlib\\nuser_code = user_code_js\\nuser_input = user_input_js\\nsys.stdin = io.StringIO(user_input)\\n_output = io.StringIO()\\n_namespace = {'__name__': '__main__'}\\nwith contextlib.redirect_stdout(_output):\\n    exec(compile(user_code, '<solution>', 'exec'), _namespace)\\n_output.getvalue()";
+ const result=py.runPython(wrapper);postMessage({ok:true,output:String(result)}); }catch(err){postMessage({ok:false,error:String(err)});}};
+ `;
+ const blob=new Blob([workerSource],{type:'text/javascript'});const url=URL.createObjectURL(blob);pyWorker=new Worker(url);URL.revokeObjectURL(url);
+ pyWorker.onmessage=(e)=>{if(!pyPending)return;const p=pyPending;pyPending=null;clearTimeout(p.timeout);p.resolve(e.data);};
+ pyWorker.onerror=(e)=>{if(pyPending){const p=pyPending;pyPending=null;clearTimeout(p.timeout);p.resolve({ok:false,error:e.message||'Python worker xatosi'});}pyWorker.terminate();pyWorker=null;pyReady=false;$('runtimeStatus').textContent='Python muhiti qayta yuklanishi kerak.';};
+}
+async function executePython(code,input){
+ startPythonWorker();return await new Promise(resolve=>{if(pyPending){resolve({ok:false,error:'Oldingi kod hali ishlamoqda.'});return;}const timeout=setTimeout(()=>{if(pyPending){pyPending=null;pyWorker.terminate();pyWorker=null;pyReady=false;resolve({ok:false,error:'Vaqt chegarasi tugadi (10 soniya). Kodda cheksiz sikl bo‘lishi mumkin.'});}},10000);pyPending={resolve,timeout};pyWorker.postMessage({code,input});});
+}
+$('runCode').onclick=async()=>{
+ const btn=$('runCode');btn.disabled=true;$('runtimeStatus').textContent='Python muhiti yuklanmoqda (birinchi safar biroz vaqt olishi mumkin)...';setCodeOutput('Kod ishga tushmoqda...');
+ try{
+  const task=codeTasks[$('taskSelect').value];const tests=task.tests;let passed=0,details=[];
+  for(let i=0;i<tests.length;i++){const result=await executePython($('pythonCode').value,tests[i][0]);if(!result.ok){details.push('Test '+(i+1)+': XATO\\n'+result.error);break;}const actual=result.output.trim().replace(/\\r/g,'');const expected=tests[i][1].trim();if(actual===expected){passed++;details.push('Test '+(i+1)+': ✓ To‘g‘ri');}else details.push('Test '+(i+1)+': ✗ Noto‘g‘ri\\nKutilgan: '+expected+'\\nOlingan: '+actual);}
+  if(details.length===tests.length){const ok=passed===tests.length;setCodeOutput('Natija: '+passed+'/'+tests.length+' test\\n\\n'+details.join('\\n\\n'),ok?'good':'bad');}
+  else setCodeOutput(details.join('\\n\\n'),'bad');
+  $('runtimeStatus').textContent='Tekshiruv yakunlandi.';
+ }catch(e){setCodeOutput('Xatolik: '+e.message,'bad');$('runtimeStatus').textContent='Ishga tushirishda xatolik.';}
+ finally{btn.disabled=false;}
+};
+\nload();$('bestStat').textContent=localStorage.getItem('velzh-best')?localStorage.getItem('velzh-best')+'/50':'—';$('timer').textContent=fmt(seconds);render();if(started&&!finished)timerId=setInterval(tick,1000);
 </script>
 </body></html>
