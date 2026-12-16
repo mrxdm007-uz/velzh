@@ -153,7 +153,17 @@ function startPythonWorker(){
  let pyodidePromise=loadPyodide();
  onmessage=async(e)=>{try{const py=await pyodidePromise;const code=e.data.code;const input=e.data.input;
  py.globals.set('user_code_js',code);py.globals.set('user_input_js',input);
- const wrapper="import sys, io, contextlib\nuser_code = user_code_js\nuser_input = user_input_js\nsys.stdin = io.StringIO(user_input)\n_output = io.StringIO()\n_namespace = {'__name__': '__main__'}\nwith contextlib.redirect_stdout(_output):\n    exec(compile(user_code, '<solution>', 'exec'), _namespace)\n_output.getvalue()";
+ const wrapper = [
+  "import sys, io, contextlib",
+  "user_code = user_code_js",
+  "user_input = user_input_js",
+  "sys.stdin = io.StringIO(user_input)",
+  "_output = io.StringIO()",
+  "_namespace = {'__name__': '__main__'}",
+  "with contextlib.redirect_stdout(_output):",
+  "    exec(compile(user_code, '<solution>', 'exec'), _namespace)",
+  "_output.getvalue()"
+ ].join(String.fromCharCode(10));
  const result=py.runPython(wrapper);postMessage({ok:true,output:String(result)}); }catch(err){postMessage({ok:false,error:String(err)});}};
  `;
  const blob=new Blob([workerSource],{type:'text/javascript'});const url=URL.createObjectURL(blob);pyWorker=new Worker(url);URL.revokeObjectURL(url);
@@ -161,7 +171,7 @@ function startPythonWorker(){
  pyWorker.onerror=(e)=>{if(pyPending){const p=pyPending;pyPending=null;clearTimeout(p.timeout);p.resolve({ok:false,error:e.message||'Python worker xatosi'});}pyWorker.terminate();pyWorker=null;pyReady=false;$('runtimeStatus').textContent='Python muhiti qayta yuklanishi kerak.';};
 }
 async function executePython(code,input){
- startPythonWorker();return await new Promise(resolve=>{if(pyPending){resolve({ok:false,error:'Oldingi kod hali ishlamoqda.'});return;}const timeout=setTimeout(()=>{if(pyPending){pyPending=null;pyWorker.terminate();pyWorker=null;pyReady=false;resolve({ok:false,error:'Vaqt chegarasi tugadi (10 soniya). Kodda cheksiz sikl bo‘lishi mumkin.'});}},10000);pyPending={resolve,timeout};pyWorker.postMessage({code,input});});
+ startPythonWorker();return await new Promise(resolve=>{if(pyPending){resolve({ok:false,error:'Oldingi kod hali ishlamoqda.'});return;}const timeout=setTimeout(()=>{if(pyPending){pyPending=null;pyWorker.terminate();pyWorker=null;pyReady=false;resolve({ok:false,error:'Python muhiti 60 soniyada ishga tushmadi yoki kod bajarilishi juda uzoq davom etdi.'});}},60000);pyPending={resolve,timeout};pyWorker.postMessage({code,input});});
 }
 $('runCode').onclick=async()=>{
  const btn=$('runCode');btn.disabled=true;$('runtimeStatus').textContent='Python muhiti yuklanmoqda (birinchi safar biroz vaqt olishi mumkin)...';setCodeOutput('Kod ishga tushmoqda...');
