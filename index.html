@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>Velzh — IOAI 2027 tayyorgarlik</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#111a2b;--panel2:#0d1524;--line:#24324a;--text:#eef4ff;--muted:#9aabc5;--accent:#8b9cff;--cyan:#6ce5df;--good:#4ade80;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a2850 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:#18243a;color:var(--text);font-weight:650}button:hover{border-color:var(--accent)}button.primary{background:linear-gradient(110deg,#6478f5,#3b9cbd);border:0;color:white}button:disabled{opacity:.45;cursor:not-allowed}
+header{max-width:1180px;margin:auto;padding:24px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;letter-spacing:.5px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#7c8cff,#57d9d0);display:grid;place-items:center;color:#08111e;font-weight:1000}.tag{color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:10px auto 60px;padding:0 22px}.hero{padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(130deg,#172440dd,#101a2bdd);display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:10px 0 14px;letter-spacing:-1.7px}.hero p{color:var(--muted);max-width:650px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0c1525;border:1px solid var(--line);border-radius:16px;padding:17px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;margin-top:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.panel h2{margin:0 0 14px;font-size:19px}.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pill{padding:5px 10px;border-radius:30px;background:#1d2b45;color:#c6d3ec;font-size:12px}.progress{height:7px;border-radius:20px;background:#26334b;overflow:hidden;margin:15px 0}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#788cff,#62ded4);transition:width .2s}.qtext{font-size:20px;font-weight:750;margin:24px 0 18px}.answers{display:grid;gap:10px}.answer{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:#0d1728;border:1px solid #2a3851;padding:14px;border-radius:13px;font-weight:500}.answer .letter{width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:#23314a;display:grid;place-items:center;font-size:12px}.answer.selected{border-color:var(--accent);background:#202b4a}.answer.correct{border-color:var(--good)}.answer.wrong{border-color:var(--bad)}.explain{margin-top:15px;padding:13px;border-radius:12px;background:#0c1525;color:#c6d3ec}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:18px}.nav button{padding:8px 0;font-size:12px}.nav button.current{border-color:var(--accent);background:#26335a}.nav button.done{background:#12352f;border-color:#226c5b}.sideblock{padding:14px 0;border-bottom:1px solid var(--line)}.sideblock:last-child{border:0}.timer{font-size:27px;font-weight:850;font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.textarea{width:100%;min-height:180px;background:#0b1423;border:1px solid var(--line);border-radius:13px;color:var(--text);padding:14px;resize:vertical}.feedback{white-space:pre-wrap;background:#0b1423;border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px}.hidden{display:none!important}.result{font-size:34px;font-weight:900}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#71819c;padding:25px;font-size:12px}
+@media(max-width:800px){.hero,.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:18px}main{padding:0 14px}.hero{padding:23px}.panel{padding:17px}.qtext{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">V</div><div>VELZH<div class="tag">IOAI 2027 • PRACTICE LAB</div></div></div><div class="pill">UZBEKISTAN · BETA</div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Think · Code · Learn</div><h1>IOAI 2027 sari<br>aqlli tayyorgarlik.</h1><p>Algoritmlar, Python va sun’iy intellekt bo‘yicha mashq qil. Testlarni yech, natijangni kuzat va yozma javoblaring ustida ishlagin.</p><div class="actions"><button class="primary" id="startBtn">Testni boshlash</button><button id="resumeBtn">Davom ettirish</button></div></div>
+ <div class="stats"><div class="stat"><strong>50</strong><span>Namunaviy savol</span></div><div class="stat"><strong>120</strong><span>Daqiqa</span></div><div class="stat"><strong id="bestStat">—</strong><span>Eng yaxshi natija</span></div><div class="stat"><strong id="doneStat">0/50</strong><span>Javoblangan</span></div></div>
+</section>
+<div class="layout">
+<section class="panel" id="testPanel">
+ <div class="row"><h2>Sinov testi</h2><span class="pill" id="topicPill">Tayyorgarlik</span></div>
+ <div class="row"><span class="muted" id="progressText">Test boshlanmagan</span><span class="timer" id="timer">120:00</span></div><div class="progress"><div id="progressBar"></div></div>
+ <div id="questionArea"><p class="muted">“Testni boshlash” tugmasini bosib, 50 ta namunaviy savolni yechishni boshlang. Javoblar avtomatik saqlanadi.</p></div>
+ <div class="nav" id="questionNav"></div>
+ <div class="actions"><button id="prevBtn" disabled>← Oldingi</button><button id="nextBtn" class="primary" disabled>Keyingi →</button><button id="finishBtn" disabled>Testni yakunlash</button></div>
+</section>
+<aside class="panel">
+ <h2>Natijalar</h2><div class="sideblock"><div class="small">Joriy holat</div><div class="result" id="sideScore">—</div><div class="muted" id="sideSub">Testni boshlang</div></div>
+ <div class="sideblock"><b>Test qoidalari</b><p class="small">• 50 ta ko‘p tanlovli savol<br>• 120 daqiqa<br>• Har savol uchun bitta javob<br>• Natija yakunda hisoblanadi</p></div>
+ <div class="sideblock"><b>Bo‘limlar</b><p class="small">Python · Algoritmlar · Ma’lumot tuzilmalari · AI/ML · Mantiq</p></div>
+ <div class="sideblock"><button id="resetBtn">Urinishni qayta boshlash</button></div>
+</aside>
+</div>
+<section class="panel" style="margin-top:18px" id="writingPanel">
+ <div class="row"><h2>Yozma javob laboratoriyasi</h2><span class="pill">AI feedback ixtiyoriy</span></div>
+ <p class="muted">Masala yechimingizni yoki algoritm izohingizni yozing. Avval o‘zingiz tekshiring; AI fikr-mulohazasi Netlify’da API kaliti sozlangan bo‘lsagina ishlaydi.</p>
+ <textarea class="textarea" id="written" placeholder="Masala sharti, algoritm g‘oyasi, murakkablik tahlili va yechimingizni shu yerga yozing..."></textarea>
+ <div class="actions"><button id="saveWriting">Matnni saqlash</button><button class="primary" id="aiBtn">AI fikr-mulohazasi</button></div><div id="aiStatus" class="small" style="margin-top:10px"></div><div id="aiResult" class="feedback hidden"></div>
+</section>
+</main>
+<footer>Velzh — mustaqil tayyorgarlik loyihasi. Bu rasmiy IOAI platformasi emas; savollar mashq uchun tuzilgan.</footer>
+<script>
+const questions = [
+["Python","Python’da ro‘yxat oxiriga bitta element qo‘shish uchun qaysi metod ishlatiladi?",["add()","append()","extend_one()","push()"],1,"append(x) ro‘yxat oxiriga bitta element qo‘shadi."],
+["Python","`len([3, 5, 7, 9])` ifodasi natijasi qanday?",["3","4","5","9"],1,"len() elementlar sonini qaytaradi."],
+["Python","Quyidagi kod natijasi nima? `print(7 // 2)`",["3.5","4","3","2"],2,"// butun bo‘lishni bajaradi; 7 // 2 = 3."],
+["Python","`set([1, 1, 2, 3, 3])` nechta turli element saqlaydi?",["2","3","4","5"],1,"Set takroriy elementlarni olib tashlaydi: {1,2,3}."],
+["Python","Python’da lug‘at (dictionary) qaysi ko‘rinishda yoziladi?",["[kalit: qiymat]","(kalit, qiymat)","{kalit: qiymat}","<kalit=qiymat>"],2,"Lug‘at kalit:qiymat juftliklaridan tuziladi."],
+["Python","`range(2, 7, 2)` qaysi sonlarni beradi?",["2, 4, 6","2, 4, 6, 8","2, 3, 4, 5, 6","0, 2, 4, 6"],0,"Boshlanish 2, qadam 2, yuqori chegara 7 kirmaydi."],
+["Python","Funksiya e’lon qilish kalit so‘zi qaysi?",["func","function","def","lambda"],2,"Oddiy funksiya def bilan e’lon qilinadi."],
+["Python","`bool([])` natijasi qanday?",["True","False","None","Xatolik"],1,"Bo‘sh ro‘yxat Python’da falsy hisoblanadi."],
+["Python","`'AI' * 3` natijasi nima?",["AI3","AI AI AI","AIAIAI","Xatolik"],2,"Satr butun songa ko‘paytirilsa takrorlanadi."],
+["Python","Ro‘yxatni o‘sish tartibida joylash uchun qaysi metod ishlatiladi?",["sort()","order()","arrange()","sorted_in()"],0,"list.sort() ro‘yxatni joyida tartiblaydi."],
+["Algoritm","Binary search ishlashi uchun massiv qanday bo‘lishi kerak?",["Tasodifiy","Saralangan","Faqat manfiy","Faqat juft"],1,"Binary search qidiruv oralig‘ini yarmiga qisqartiradi; massiv saralangan bo‘lishi kerak."],
+["Algoritm","Binary search’ning vaqt murakkabligi (n element uchun) qanday?",["O(n)","O(log n)","O(n²)","O(1) har doim"],1,"Har qadamda qidiruv oralig‘i taxminan ikki baravar kamayadi."],
+["Algoritm","Chiziqli qidiruvning eng yomon holatdagi murakkabligi?",["O(1)","O(log n)","O(n)","O(n log n)"],2,"Eng yomon holatda barcha n element tekshiriladi."],
+["Algoritm","Evklid algoritmi nimani topadi?",["EKUK","EKUB","Tub sonlar soni","Faktorial"],1,"Evklid algoritmi ikki sonning eng katta umumiy bo‘luvchisini topadi."],
+["Algoritm","Rekursiya nima?",["Funksiya o‘zini chaqirishi","Massivni saralash","Faqat sikl","O‘zgaruvchi turi"],0,"Rekursiv funksiya o‘zini bevosita yoki bilvosita chaqiradi."],
+["Algoritm","Bubble sort’ning odatiy eng yomon vaqt murakkabligi?",["O(log n)","O(n)","O(n²)","O(2ⁿ)"],2,"Bubble sort ko‘p marta qo‘shni elementlarni solishtiradi."],
+["Algoritm","BFS odatda qaysi ma’lumot tuzilmasidan foydalanadi?",["Stack","Queue","Heap","Hash"],1,"BFS navbat (queue) orqali qatlamma-qatlam yuradi."],
+["Algoritm","DFS’ni iterativ amalga oshirishda odatda nima ishlatiladi?",["Queue","Stack","Trie","Set faqat"],1,"DFS chuqurlik bo‘yicha yuradi; stack ishlatilishi mumkin."],
+["Algoritm","Dijkstra algoritmi qaysi masalani yechadi?",["Manfiy siklni topish","Manfiy bo‘lmagan og‘irlikli grafda eng qisqa yo‘l","Faqat MST","Matritsa ko‘paytirish"],1,"Dijkstra manfiy bo‘lmagan qirra og‘irliklarida eng qisqa yo‘llarni topadi."],
+["Algoritm","Big-O asosan nimani ifodalaydi?",["Kod rangini","Resurs o‘sish chegarasini","Aniq sekundni","Xotira hajmini doim"],1,"Big-O kirish hajmi oshganda resurs sarfi qanday o‘sishini tavsiflaydi."],
+["Ma’lumot tuzilmalari","Stack qaysi tamoyil asosida ishlaydi?",["FIFO","LIFO","Tasodifiy","Kichikdan kattaga"],1,"Stack — oxirgi kirgan birinchi chiqadi (LIFO)."],
+["Ma’lumot tuzilmalari","Queue qaysi tamoyil asosida ishlaydi?",["LIFO","FIFO","FILO emas","Saralash"],1,"Queue — birinchi kirgan birinchi chiqadi (FIFO)."],
+["Ma’lumot tuzilmalari","Hash jadvalning o‘rtacha qidiruv murakkabligi ko‘pincha qanday?",["O(1)","O(n²)","O(log n)","O(n log n)"],0,"Yaxshi hash taqsimotida o‘rtacha qidiruv O(1) bo‘lishi mumkin."],
+["Ma’lumot tuzilmalari","Heap’da min-heap ildizida nima turadi?",["Eng katta element","Eng kichik element","Oxirgi kiritilgan","Har doim 0"],1,"Min-heap’da ota tugun qiymati farzandlaridan katta bo‘lmaydi."],
+["Ma’lumot tuzilmalari","Grafdagi degree nimani bildiradi?",["Tugun nomini","Tugunga ulangan qirralar sonini","Graf rangini","Yo‘l uzunligini"],1,"Yo‘naltirilmagan grafda degree — tugunga tutash qirralar soni."],
+["Ma’lumot tuzilmalari","Daraxtdagi root nima?",["Eng past tugun","Boshlang‘ich/ildiz tugun","Qirra","Sikl"],1,"Root — daraxtning yuqori, boshlang‘ich tuguni."],
+["Ma’lumot tuzilmalari","Adjacency list nimani saqlaydi?",["Har tugunning qo‘shnilarini","Faqat graf nomini","Faqat og‘irliklar yig‘indisini","Saralangan massivni"],0,"Qo‘shnilik ro‘yxati har bir tugun uchun unga qo‘shni tugunlarni saqlaydi."],
+["Ma’lumot tuzilmalari","Python `heapq` moduli standart holatda qaysi heap’ni beradi?",["Max-heap","Min-heap","Binary search tree","Queue emas"],1,"heapq min-heap sifatida ishlaydi."],
+["Ma’lumot tuzilmalari","Set’dan foydalanishning muhim xususiyati qaysi?",["Tartiblangan indekslar","Takrorlanmas elementlar","Faqat satrlar","Kalit-qiymat"],1,"Set noyob elementlar to‘plamini saqlaydi."],
+["Ma’lumot tuzilmalari","Matrisa ko‘rinishidagi adjacency matrix xotira murakkabligi odatda?",["O(V)","O(E)","O(V²)","O(log V)"],2,"V×V jadval ishlatiladi, shuning uchun O(V²)."],
+["AI/ML","Machine learning nima?",["Kompyuterga faqat qoida yozish","Ma’lumotlardan qonuniyat o‘rganish usullari","Faqat robot yasash","Faqat internet qidiruvi"],1,"ML ma’lumotlardan model parametrlarini o‘rganadi."],
+["AI/ML","Supervised learning uchun odatda nima kerak?",["Yorliqsiz ma’lumotlar","Yorliqli misollar","Faqat tasodifiy sonlar","Graf algoritmi"],1,"Supervised learning kirish va to‘g‘ri javob yorlig‘i berilgan misollardan o‘rganadi."],
+["AI/ML","Classification vazifasi nimani bashorat qiladi?",["Uzluksiz qiymat","Kategoriya/sinf","Faqat koordinata","Ma’lumot hajmi"],1,"Classification obyektni sinflardan biriga ajratadi."],
+["AI/ML","Regression odatda nimani bashorat qiladi?",["Kategoriya","Uzluksiz sonli qiymat","Faqat True/False","Graf tuguni"],1,"Regression uy narxi kabi sonli qiymatni bashorat qilishi mumkin."],
+["AI/ML","Model overfitting qilsa, odatda nima kuzatiladi?",["Train va testda bir xil yaxshi natija","Train’da yaxshi, yangi ma’lumotda yomon","Model umuman o‘rganmaydi","Ma’lumot yo‘qoladi"],1,"Overfitting model trening ma’lumotiga haddan tashqari moslashganini anglatadi."],
+["AI/ML","Training dataset nima uchun ishlatiladi?",["Modelni o‘rgatish","Faqat yakuniy baholash","Internetga ulash","Rasmni siqish"],0,"Model parametrlarini o‘rganish uchun training ma’lumotlari ishlatiladi."],
+["AI/ML","Neural network tarkibidagi weight nimani boshqaradi?",["Ulanish ta’sirini","Fayl nomini","Ekran yorqinligini","Internet tezligini"],0,"Weight kirish signallarining neyron hisobiga ta’sirini belgilaydi."],
+["AI/ML","Accuracy qanday hisoblanadi?",["To‘g‘ri bashoratlar / jami bashoratlar","Xato / vaqt","Loss × epoch","Feature / label"],0,"Accuracy — to‘g‘ri tasniflangan namunalar ulushi."],
+["AI/ML","Dataset’dagi feature nima?",["Bashorat qilinadigan yorliq","Modelga beriladigan belgi/xususiyat","Model xatosi","Epoch soni"],1,"Feature — model foydalanadigan kirish xususiyati."],
+["AI/ML","Unsupervised learning’da odatda qanday ma’lumot bo‘ladi?",["Yorliqsiz","Faqat yorliqli","Faqat audio","Faqat kod"],0,"Unsupervised learning yorliqsiz ma’lumotlardan tuzilma topadi."],
+["Mantiq","Agar barcha A lar B bo‘lsa va x A bo‘lsa, x haqida nima kelib chiqadi?",["x B","x A emas","B mavjud emas","Xulosa yo‘q"],0,"A ⊆ B va x ∈ A bo‘lsa, x ∈ B."],
+["Mantiq","Ketma-ketlikni davom ettiring: 2, 4, 8, 16, ...",["18","24","32","30"],2,"Har bir had oldingisining ikki baravari."],
+["Mantiq","3 ta mashina 3 daqiqada 3 ta buyum tayyorlasa, bir mashina 3 daqiqada nechta tayyorlaydi?",["1","3","6","9"],0,"Ish tezligi teng bo‘lsa, bitta mashina 3 daqiqada bitta buyum tayyorlaydi."],
+["Mantiq","Agar bugun seshanba bo‘lsa, 10 kundan keyin qaysi kun?",["Payshanba","Juma","Shanba","Yakshanba"],1,"10 mod 7 = 3; seshanbadan uch kun keyin juma."],
+["Matematika","2⁵ qiymati nechaga teng?",["16","25","32","64"],2,"2×2×2×2×2 = 32."],
+["Matematika","12 va 18 sonlarining EKUBi nechaga teng?",["3","6","9","36"],1,"12 va 18 ning eng katta umumiy bo‘luvchisi 6."],
+["Matematika","1 dan 5 gacha bo‘lgan natural sonlar yig‘indisi?",["10","15","20","25"],1,"1+2+3+4+5 = 15."],
+["Matematika","N! mod (N+1) ifodasida N=4 bo‘lsa, natija?",["0","1","2","4"],3,"4! = 24; 24 mod 5 = 4. To‘g‘ri natija 4."],
+["Matematika","Ikkilik sanoq sistemasidagi 1010₂ o‘nlikda nechaga teng?",["8","9","10","12"],2,"1010₂ = 8+2 = 10."],
+["Algoritm","Prefix sum massivida prefiks yig‘indisi qanday olinadi?",["Elementlarni har safar qayta saralash","Oldingi prefiksga yangi elementni qo‘shish","Faqat eng katta elementni olish","Elementlarni o‘chirish"],1,"pref[i] = pref[i-1] + a[i] ko‘rinishida hisoblanadi."]
+]
+let answers=Array(questions.length).fill(null), current=0, started=false, finished=false, seconds=7200, timerId=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('velzh-state',JSON.stringify({answers,current,started,finished,seconds}));$('doneStat').textContent=answers.filter(x=>x!==null).length+'/'+questions.length;$('progressBar').style.width=(answers.filter(x=>x!==null).length/questions.length*100)+'%';}
+function load(){try{let s=JSON.parse(localStorage.getItem('velzh-state'));if(s&&Array.isArray(s.answers)&&s.answers.length===questions.length){answers=s.answers;current=s.current||0;started=!!s.started;finished=!!s.finished;seconds=Number.isFinite(s.seconds)?s.seconds:7200;}}catch(e){}}
+function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function tick(){ $('timer').textContent=fmt(seconds); if(seconds<=0){clearInterval(timerId);finish();return;} seconds--;save();}
+function begin(){if(finished){reset();}started=true;if(!timerId)timerId=setInterval(tick,1000);render();}
+function render(){
+ $('questionArea').innerHTML='';$('questionNav').innerHTML='';
+ if(!started){$('questionArea').innerHTML='<p class="muted">Testni boshlash tugmasini bosing.</p>';return;}
+ const q=questions[current];$('topicPill').textContent=q[0];$('progressText').textContent=`Savol ${current+1} / ${questions.length}`;$('timer').textContent=fmt(seconds);
+ const title=document.createElement('div');title.className='qtext';title.textContent=q[1];$('questionArea').append(title);
+ const list=document.createElement('div');list.className='answers';
+ q[2].forEach((a,i)=>{let b=document.createElement('button');b.className='answer'+(answers[current]===i?' selected':'');b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span></span>`;b.querySelector('span:last-child').textContent=a;b.onclick=()=>{if(finished)return;answers[current]=i;save();render();};list.append(b);});$('questionArea').append(list);
+ for(let i=0;i<questions.length;i++){let b=document.createElement('button');b.textContent=i+1;b.className=(i===current?'current ':'')+(answers[i]!==null?'done':'');b.onclick=()=>{current=i;save();render();};$('questionNav').append(b);}
+ $('prevBtn').disabled=current===0;$('nextBtn').disabled=current===questions.length-1;$('finishBtn').disabled=finished;
+ $('sideScore').textContent=finished?score()+'/'+questions.length:answers.filter(x=>x!==null).length+'/'+questions.length;$('sideSub').textContent=finished?'Yakunlangan natija':'Javoblangan savollar';
+ $('doneStat').textContent=answers.filter(x=>x!==null).length+'/'+questions.length;
+}
+function score(){return questions.reduce((s,q,i)=>s+(answers[i]===q[3]?1:0),0)}
+function finish(){if(finished)return;finished=true;clearInterval(timerId);timerId=null;let sc=score();let old=Number(localStorage.getItem('velzh-best')||0);if(sc>old)localStorage.setItem('velzh-best',sc);$('bestStat').textContent=Math.max(old,sc)+'/50';save();$('questionArea').innerHTML=`<div class="result">${sc} / ${questions.length}</div><p class="muted">Natija: ${Math.round(sc/questions.length*100)}%. Quyida savollar bo‘yicha izohlarni ko‘rishingiz mumkin.</p><div id="review"></div>`;questions.forEach((q,i)=>{let d=document.createElement('div');d.className='explain';d.innerHTML=`<b>${i+1}. ${q[1]}</b><br>Sizning javobingiz: ${answers[i]===null?'Javob berilmagan':'ABCD'[answers[i]]+' — '+q[2][answers[i]]}<br>To‘g‘ri javob: ${'ABCD'[q[3]]} — ${q[2][q[3]]}<br><span class="muted">${q[4]}</span>`;$('review').append(d);});$('sideScore').textContent=sc+'/50';$('sideSub').textContent='Yakunlangan natija';$('finishBtn').disabled=true;save();}
+function reset(){clearInterval(timerId);timerId=null;answers=Array(questions.length).fill(null);current=0;started=false;finished=false;seconds=7200;localStorage.removeItem('velzh-state');$('timer').textContent='120:00';render();save();}
+$('startBtn').onclick=begin;$('resumeBtn').onclick=()=>{if(started&&!finished){if(!timerId)timerId=setInterval(tick,1000);render();}else begin();};$('prevBtn').onclick=()=>{current--;save();render()};$('nextBtn').onclick=()=>{current++;save();render()};$('finishBtn').onclick=()=>{if(confirm('Testni yakunlaysizmi?'))finish()};$('resetBtn').onclick=()=>{if(confirm('Joriy urinishni bekor qilib, yangidan boshlaysizmi?'))reset()};
+$('saveWriting').onclick=()=>{localStorage.setItem('velzh-writing',$('written').value);$('aiStatus').textContent='Matn ushbu brauzerda saqlandi.'};$('written').value=localStorage.getItem('velzh-writing')||'';
+$('aiBtn').onclick=async()=>{let text=$('written').value.trim();if(!text){$('aiStatus').textContent='Avval yozma javob kiriting.';return;}$('aiBtn').disabled=true;$('aiStatus').textContent='AI javobi olinmoqda...';$('aiResult').classList.add('hidden');try{let r=await fetch('/.netlify/functions/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});let d=await r.json();if(!r.ok)throw Error(d.error||'Xatolik yuz berdi');$('aiResult').textContent=d.feedback;$('aiResult').classList.remove('hidden');$('aiStatus').textContent='Tahlil tayyor.';}catch(e){$('aiStatus').textContent=e.message.includes('404')?'AI funksiya Netlify’da sozlanmagan yoki deploy qilinmagan.':'AI hozircha ishlamadi: '+e.message;}finally{$('aiBtn').disabled=false;}};
+load();$('bestStat').textContent=localStorage.getItem('velzh-best')?localStorage.getItem('velzh-best')+'/50':'—';$('timer').textContent=fmt(seconds);render();if(started&&!finished)timerId=setInterval(tick,1000);
+</script>
+</body></html>
