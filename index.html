@@ -50,7 +50,8 @@ print(sum(a))</textarea></div><div><div class="small">Kirish ma’lumoti (stdin)
 1 2 3 4 5</textarea></div></div>
  <div class="actions"><button class="primary" id="runCode">▶ Kodni tekshirish</button><span class="small" id="runtimeStatus">Python muhiti ishga tushganda tayyor bo‘ladi.</span></div>
  <div class="small" style="margin:14px 0 7px">Natija</div><div id="codeOutput" class="codeout">Hozircha kod ishga tushirilmagan.</div>
-</section>\n<section class="panel" style="margin-top:18px" id="writingPanel">
+</section>
+<section class="panel" style="margin-top:18px" id="writingPanel">
  <div class="row"><h2>Yozma javob laboratoriyasi</h2><span class="pill">AI feedback ixtiyoriy</span></div>
  <p class="muted">Masala yechimingizni yoki algoritm izohingizni yozing. Avval o‘zingiz tekshiring; AI fikr-mulohazasi Netlify’da API kaliti sozlangan bo‘lsagina ishlaydi.</p>
  <textarea class="textarea" id="written" placeholder="Masala sharti, algoritm g‘oyasi, murakkablik tahlili va yechimingizni shu yerga yozing..."></textarea>
@@ -138,9 +139,9 @@ $('saveWriting').onclick=()=>{localStorage.setItem('velzh-writing',$('written').
 $('aiBtn').onclick=async()=>{let text=$('written').value.trim();if(!text){$('aiStatus').textContent='Avval yozma javob kiriting.';return;}$('aiBtn').disabled=true;$('aiStatus').textContent='AI javobi olinmoqda...';$('aiResult').classList.add('hidden');try{let r=await fetch('/.netlify/functions/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});let d=await r.json();if(!r.ok)throw Error(d.error||'Xatolik yuz berdi');$('aiResult').textContent=d.feedback;$('aiResult').classList.remove('hidden');$('aiStatus').textContent='Tahlil tayyor.';}catch(e){$('aiStatus').textContent=e.message.includes('404')?'AI funksiya Netlify’da sozlanmagan yoki deploy qilinmagan.':'AI hozircha ishlamadi: '+e.message;}finally{$('aiBtn').disabled=false;}};
 
 const codeTasks={
- sum:{description:'N ta butun son berilgan. Ularning yig‘indisini chiqaring. Birinchi qatorda N, keyingi qatorda N ta son.',input:'5\\n1 2 3 4 5',code:'n = int(input())\\na = list(map(int, input().split()))\\nprint(sum(a))',tests:[['5\\n1 2 3 4 5','15'],['3\\n-2 7 1','6'],['1\\n100','100']]},
- max:{description:'N ta butun son berilgan. Eng katta elementni chiqaring.',input:'5\\n-3 8 2 11 4',code:'n = int(input())\\na = list(map(int, input().split()))\\nprint(max(a))',tests:[['5\\n-3 8 2 11 4','11'],['3\\n-9 -2 -5','-2'],['1\\n42','42']]},
- digits:{description:'Berilgan n (n ≥ 0) sonining raqamlari yig‘indisini chiqaring.',input:'2026',code:'n = input().strip()\\nprint(sum(map(int, n)))',tests:[['2026','10'],['999','27'],['0','0']]}
+ sum:{description:'N ta butun son berilgan. Ularning yig‘indisini chiqaring. Birinchi qatorda N, keyingi qatorda N ta son.',input:'5\n1 2 3 4 5',code:'n = int(input())\na = list(map(int, input().split()))\nprint(sum(a))',tests:[['5\n1 2 3 4 5','15'],['3\n-2 7 1','6'],['1\n100','100']]},
+ max:{description:'N ta butun son berilgan. Eng katta elementni chiqaring.',input:'5\n-3 8 2 11 4',code:'n = int(input())\na = list(map(int, input().split()))\nprint(max(a))',tests:[['5\n-3 8 2 11 4','11'],['3\n-9 -2 -5','-2'],['1\n42','42']]},
+ digits:{description:'Berilgan n (n ≥ 0) sonining raqamlari yig‘indisini chiqaring.',input:'2026',code:'n = input().strip()\nprint(sum(map(int, n)))',tests:[['2026','10'],['999','27'],['0','0']]}
 };
 let pyWorker=null, pyReady=false, pyPending=null;
 function setCodeOutput(text,kind=''){const el=$('codeOutput');el.textContent=text;el.className='codeout'+(kind?' '+kind:'');}
@@ -152,7 +153,7 @@ function startPythonWorker(){
  let pyodidePromise=loadPyodide();
  onmessage=async(e)=>{try{const py=await pyodidePromise;const code=e.data.code;const input=e.data.input;
  py.globals.set('user_code_js',code);py.globals.set('user_input_js',input);
- const wrapper="import sys, io, contextlib\\nuser_code = user_code_js\\nuser_input = user_input_js\\nsys.stdin = io.StringIO(user_input)\\n_output = io.StringIO()\\n_namespace = {'__name__': '__main__'}\\nwith contextlib.redirect_stdout(_output):\\n    exec(compile(user_code, '<solution>', 'exec'), _namespace)\\n_output.getvalue()";
+ const wrapper="import sys, io, contextlib\nuser_code = user_code_js\nuser_input = user_input_js\nsys.stdin = io.StringIO(user_input)\n_output = io.StringIO()\n_namespace = {'__name__': '__main__'}\nwith contextlib.redirect_stdout(_output):\n    exec(compile(user_code, '<solution>', 'exec'), _namespace)\n_output.getvalue()";
  const result=py.runPython(wrapper);postMessage({ok:true,output:String(result)}); }catch(err){postMessage({ok:false,error:String(err)});}};
  `;
  const blob=new Blob([workerSource],{type:'text/javascript'});const url=URL.createObjectURL(blob);pyWorker=new Worker(url);URL.revokeObjectURL(url);
@@ -166,13 +167,14 @@ $('runCode').onclick=async()=>{
  const btn=$('runCode');btn.disabled=true;$('runtimeStatus').textContent='Python muhiti yuklanmoqda (birinchi safar biroz vaqt olishi mumkin)...';setCodeOutput('Kod ishga tushmoqda...');
  try{
   const task=codeTasks[$('taskSelect').value];const tests=task.tests;let passed=0,details=[];
-  for(let i=0;i<tests.length;i++){const result=await executePython($('pythonCode').value,tests[i][0]);if(!result.ok){details.push('Test '+(i+1)+': XATO\\n'+result.error);break;}const actual=result.output.trim().replace(/\\r/g,'');const expected=tests[i][1].trim();if(actual===expected){passed++;details.push('Test '+(i+1)+': ✓ To‘g‘ri');}else details.push('Test '+(i+1)+': ✗ Noto‘g‘ri\\nKutilgan: '+expected+'\\nOlingan: '+actual);}
-  if(details.length===tests.length){const ok=passed===tests.length;setCodeOutput('Natija: '+passed+'/'+tests.length+' test\\n\\n'+details.join('\\n\\n'),ok?'good':'bad');}
-  else setCodeOutput(details.join('\\n\\n'),'bad');
+  for(let i=0;i<tests.length;i++){const result=await executePython($('pythonCode').value,tests[i][0]);if(!result.ok){details.push('Test '+(i+1)+': XATO\n'+result.error);break;}const actual=result.output.trim().replace(/\r/g,'');const expected=tests[i][1].trim();if(actual===expected){passed++;details.push('Test '+(i+1)+': ✓ To‘g‘ri');}else details.push('Test '+(i+1)+': ✗ Noto‘g‘ri\nKutilgan: '+expected+'\nOlingan: '+actual);}
+  if(details.length===tests.length){const ok=passed===tests.length;setCodeOutput('Natija: '+passed+'/'+tests.length+' test\n\n'+details.join('\n\n'),ok?'good':'bad');}
+  else setCodeOutput(details.join('\n\n'),'bad');
   $('runtimeStatus').textContent='Tekshiruv yakunlandi.';
  }catch(e){setCodeOutput('Xatolik: '+e.message,'bad');$('runtimeStatus').textContent='Ishga tushirishda xatolik.';}
  finally{btn.disabled=false;}
 };
-\nload();$('bestStat').textContent=localStorage.getItem('velzh-best')?localStorage.getItem('velzh-best')+'/50':'—';$('timer').textContent=fmt(seconds);render();if(started&&!finished)timerId=setInterval(tick,1000);
+
+load();$('bestStat').textContent=localStorage.getItem('velzh-best')?localStorage.getItem('velzh-best')+'/50':'—';$('timer').textContent=fmt(seconds);render();if(started&&!finished)timerId=setInterval(tick,1000);
 </script>
 </body></html>
